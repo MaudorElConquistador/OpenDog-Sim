@@ -1,0 +1,6 @@
+videos
+ppo_robot_tensorboard
+best_model
+models/walk
+**pycache**
+**MUJOCO_LOG**

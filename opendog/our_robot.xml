@@ -1,0 +1,117 @@
+<mujoco model="robot_leg">
+	<compiler angle="radian" meshdir="assets" autolimits="true"/>
+	<option cone="elliptic" impratio="100"/>
+	<option gravity="0 0 -9.81"/>
+
+	<default>
+		<geom type="mesh" xyaxes="1 0 0 0 1 0"/>
+		<default class="our_robot">
+			<geom friction="0.6" margin="0.001" condim="1"/>
+			<joint armature="0.02" frictionloss="0.1"/>
+			<position kp="25" kv="1" forcerange="-0.83 0.83"/>
+			
+			<default class="tigh">
+				<joint type="hinge" range="2.36 2.8" axis="0 1 0"/>
+				<position ctrlrange="2.36 2.8"/>
+			</default>
+
+			<default class="knee">
+				<joint type="hinge" range="-1.8 -1.20" axis="0 1 0"/>
+				<position  ctrlrange="-1.8 -1.20"/>
+			</default>
+			
+			<default class="paw">
+				<geom mass=".001" friction=".516 .141 .01"/>
+			</default>
+
+		</default>
+	</default>
+
+	<asset>
+		<material name="dark" rgba="90 7 0.1 1"/>
+		<mesh name="rigth_calf_mesh" file="rigth_calf.stl" scale=".0008 .0008 .0008" />
+		<mesh name="left_calf_mesh" file="left_calf.stl" scale=".0008 .0008 .0008" />
+		<mesh name="left_tigh" file="left_tigh.stl" scale=".0008 .0008 .0008" />
+		<mesh name="right_tigh" file="right_tigh.stl" scale=".0008 .0008 .0008" />
+		<mesh name="paw" file="paw.stl" scale=".0008 .0008 .0008"/>   
+		<mesh name="chasis" file="chasis.stl" scale=".0008 .0008 .0008" />
+	</asset>
+
+	<worldbody>
+		<body name="trunk" childclass="our_robot" pos="0 0 .15">
+				<camera name="tracking" mode="trackcom" pos="0 -1 0.8" xyaxes="1 0 0 0 1 1"/>
+				<geom contype="0" conaffinity="0" mesh="chasis" mass="1.858"/>
+				<joint type="free"/>
+
+				<body name="FL_tigh" pos="7.05e-02 8.16e-02 -13.00e-04">
+						<geom mesh="left_tigh" mass=".01377"/>
+						<joint class="tigh" name="FL_tigh_joint" pos="-5.00e-03 0.00e+00 0.00e-04"/>
+						<body name="FL_calf" pos="3.76e-02 9.60e-03 -0.80e-03">
+								<geom mesh="left_calf_mesh" mass=".01036"/>
+								<joint class="knee" name="FL_knee_joint" pos="-2.40e-03 0.00e+00 8.00e-04"/>
+								<body name="FL_paw" pos="4.16e-02 4.00e-03 -9.60e-03" quat="0 -0.38268343 0 0.92387953">
+										<geom mesh="paw" class="paw"/>
+								</body>
+						</body>
+				</body>
+
+				<body name="FR_tigh" pos="7.05e-02 -7.90e-02 -13.00e-04">
+						<geom mesh="right_tigh" mass=".01377"/>
+						<joint class="tigh" name="FR_tigh_joint" pos="-5.00e-03 0.00e+00 0.00e-04"/>
+						<body name="FR_calf" pos="3.76e-02 -9.90e-03 -0.80e-03">
+								<geom mesh="rigth_calf_mesh" mass=".01036"/>
+								<joint class="knee" name="FR_knee_joint" pos="-2.40e-03 0.00e+00 8.00e-04"/>
+								<body name="FR_paw" pos="4.16e-02 -7.60e-03 -9.60e-03" quat="0 -0.38268343 0 0.92387953">
+										<geom mesh="paw" class="paw"/>
+								</body>
+						</body>
+				</body>
+		
+				<body name="BL_tigh" pos="-9.45e-02 8.16e-02 5.00e-04">
+						<geom mesh="left_tigh" mass=".01377"/>
+						<joint class="tigh" name="BL_tigh_joint" pos="-5.00e-03 0.00e+00 0.00e-04"/>
+						<body name="BL_calf" pos="3.76e-02 9.60e-03 -0.80e-03">
+								<geom mesh="left_calf_mesh" mass=".01036"/>
+								<joint class="knee" name="BL_knee_joint" pos="-2.40e-03 0.00e+00 8.00e-04"/>
+								<body name="BL_paw" pos="4.16e-02 -7.60e-03 -9.60e-03" quat="0 -0.38268343 0 0.92387953">
+										<geom mesh="paw" class="paw"/>
+								</body>
+						</body>
+				</body>
+
+				<body name="BR_tigh" pos="-9.45e-02 -7.90e-02 5.00e-04">
+						<geom mesh="right_tigh" mass=".01377"/>
+						<joint class="tigh" name="BR_tigh_joint" pos="-5.00e-03 0.00e+00 0.00e-04"/>
+						<body name="BR_calf" pos="3.76e-02 -9.90e-03 -0.80e-03">
+								<geom mesh="rigth_calf_mesh" mass=".01036"/>
+								<joint class="knee" name="BR_knee_joint" pos="-2.40e-03 0.00e+00 8.00e-04"/>
+								<body name="BR_paw" pos="4.16e-02 -7.60e-03 -9.60e-03" quat="0 -0.38268343 0 0.92387953">
+										<geom mesh="paw" class="paw"/>
+								</body>
+						</body>
+				</body>
+		</body>
+
+	</worldbody>
+
+	<actuator>
+			<position class="tigh" name="FR_tigh_actuator" joint="FR_tigh_joint"/>
+			<position class="knee" name="FR_knee_actuator" joint="FR_knee_joint"/>
+			<!---->
+			<position class="tigh" name="BR_tigh_actuator" joint="BR_tigh_joint"/>
+			<position class="knee" name="BR_knee_actuator" joint="BR_knee_joint"/>
+			<!---->
+			<position class="tigh" name="FL_tigh_actuator" joint="FL_tigh_joint"/>
+			<position class="knee" name="FL_knee_actuator" joint="FL_knee_joint"/>
+			<!---->
+			<position class="tigh" name="BL_tigh_actuator" joint="BL_tigh_joint"/>
+			<position class="knee" name="BL_knee_actuator" joint="BL_knee_joint"/>
+	</actuator>
+
+	<!--  -->
+	<keyframe>
+			<key name="home"
+			qpos="0 0 .20 0 0 0 0 2.35619 -1.5708 2.35619 -1.5708 2.35619 -1.5708 2.35619 -1.5708"
+			ctrl="2.35619 -1.5708 2.35619 -1.5708 2.35619 -1.5708 2.35619 -1.5708"/>
+	</keyframe>
+</mujoco>
